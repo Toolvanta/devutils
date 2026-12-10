@@ -269,7 +269,7 @@ export const site: SiteConfig = {
       related: ["json-diff-checker", "fake-data-with-local-formats"],
       category: "DeveloperApplication",
       lastModified: "2026-12-10",
-      ready: false,
+      ready: true,
     },
     {
       slug: "fake-data-with-local-formats",
