@@ -1,4 +1,4 @@
-# Developer and Text Utilities (devutils.netlify.app)
+# Developer and Text Utilities (toolvanta-devutils.netlify.app)
 
 Developer and Text Utilities is a pocket toolbox of 19 small, sharp utilities for developers, marketers and office users: decode a JWT, check colour contrast, plan a meeting across time zones, clean a list of 40,000 lines, generate UUIDs, format SQL or make Pakistani test data. Every tool runs in the browser, so tokens, passwords and customer lists never leave the device. This README is the build prompt: an AI agent given only this file must be able to finish the site to the standard described here.
 
@@ -7,9 +7,9 @@ Developer and Text Utilities is a pocket toolbox of 19 small, sharp utilities fo
 | Item | Value |
 |---|---|
 | Folder | `.` (repo root) |
-| Live URL | https://devutils.netlify.app |
+| Live URL | https://toolvanta-devutils.netlify.app |
 | Category | C. Developer & Data |
-| Sister projects | CSV Toolkit (csvbench.netlify.app), JSON & Data Converter (jsonbench.netlify.app), Developer Code Converters (codeconvert.netlify.app), SEO Toolkit (seokit.netlify.app) |
+| Sister projects | CSV Toolkit (csvbench.netlify.app), JSON & Data Converter (jsonbench.netlify.app), Developer Code Converters (toolvanta-codeconvert.netlify.app), SEO Toolkit (seokit.netlify.app) |
 | Local dev port | 4198 (`npm run dev`, `next dev -p 4198`) |
 | Tools ready | 6 of 19: Color contrast checker with fixes, JWT decoder with expiry check, Developer timezone meeting planner, Duplicate line remover, Find and replace in bulk text, UUID/ULID/NanoID generator |
 | Audience 1: developers | Backend and frontend developers who need a JWT decoded, a bcrypt hash checked, IDs generated or SQL tidied in ten seconds, without pasting secrets into an unknown server |
@@ -20,7 +20,7 @@ Developer and Text Utilities is a pocket toolbox of 19 small, sharp utilities fo
 
 ## 2. Prompt for the AI agent
 
-You are building Developer and Text Utilities at devutils.netlify.app, a Next.js static-export site in the monorepo folder `.` (repo root). It holds 19 utilities. Six are finished and described in section 3; keep every feature they have. The other 13 are specified in full in section 3. Your goal is to make each one the utility a person keeps pinned in a browser tab.
+You are building Developer and Text Utilities at toolvanta-devutils.netlify.app, a Next.js static-export site in the monorepo folder `.` (repo root). It holds 19 utilities. Six are finished and described in section 3; keep every feature they have. The other 13 are specified in full in section 3. Your goal is to make each one the utility a person keeps pinned in a browser tab.
 
 The users are mid-task and impatient. A developer has a 401 and wants to know if the token expired. A project manager in Islamabad needs a 30-minute slot that works for London and Dallas. A marketer has 3,000 phone numbers in five formats and needs one clean `+92` list. A QA engineer needs 500 rows of realistic Pakistani names, CNIC-format numbers and mobile numbers that are clearly fake. They want the answer on the first screen, with sensible defaults and no sign-up.
 
@@ -978,4 +978,4 @@ Titles are 60 characters or fewer and descriptions 140 to 160; counts in bracket
 
 **Deployment**
 
-- [ ] Deployed to https://devutils.netlify.app with headers active and verified in Search Console and Bing Webmaster.
+- [ ] Deployed to https://toolvanta-devutils.netlify.app with headers active and verified in Search Console and Bing Webmaster.

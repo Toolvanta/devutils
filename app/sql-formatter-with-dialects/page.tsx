@@ -35,7 +35,7 @@ const ABOUT = (
     <p>
       An unterminated string or comment is reported with its line and column before anything is formatted. Very long <code>IN (...)</code> lists are wrapped but their values are never reordered. The formatter
       does not check that tables or columns exist; it only reads the shape of the SQL. To turn CSV rows into INSERT statements, use the CSV to SQL converter on{" "}
-      <a href="https://codeconvert.netlify.app">codeconvert</a>.
+      <a href="https://toolvanta-codeconvert.netlify.app">codeconvert</a>.
     </p>
   </>
 );

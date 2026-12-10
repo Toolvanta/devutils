@@ -5,7 +5,7 @@
   "sideEffects": [
     "*.css"
   ],
-  "description": "Developer and Text Utilities: free browser-only tools (devutils.netlify.app)",
+  "description": "Developer and Text Utilities: free browser-only tools (toolvanta-devutils.netlify.app)",
   "scripts": {
     "dev": "next dev -p 4198",
     "build": "next build && node scripts/fix-export.mjs",

@@ -9,7 +9,7 @@ export const site: SiteConfig = {
   tagline: "Small developer and text utilities that run in your browser",
   description:
     "19 small developer and text utilities: git commands from plain English, JWT decoder, contrast checker, timezone planner, list cleaners, SQL formatter and more. Free and private.",
-  url: "https://devutils.netlify.app",
+  url: "https://toolvanta-devutils.netlify.app",
   theme: { accent: "#64748B", accent2: "#FACC15", ink: "#16181D" },
   layout: "sidebar",
   navGroups: [
