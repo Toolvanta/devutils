@@ -1,0 +1,46 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { buildMatrix, matrixCsv, matrixLabel, parsePalette } from "./matrix.ts";
+import { analyseRegion } from "./region.ts";
+import { focusCheck } from "./focus.ts";
+
+const K = { r: 0, g: 0, b: 0 };
+const W = { r: 255, g: 255, b: 255 };
+
+test("matrix labels and palette parsing", () => {
+  assert.equal(matrixLabel(21), "AAA");
+  assert.equal(matrixLabel(4.5), "AA");
+  assert.equal(matrixLabel(3.2), "AA Large");
+  assert.equal(matrixLabel(2.99), "Fail");
+  const pal = parsePalette("#000, #fff; #FFFFFF, tomato\nnot a colour");
+  assert.deepEqual(pal.map((c) => c.hex), ["#000000", "#ffffff", "#ff6347"]);
+  const cells = buildMatrix(pal);
+  assert.equal(cells[0][1].display, "21.00:1");
+  assert.equal(cells[0][1].label, "AAA");
+  assert.equal(cells[1][1].same, true);
+  const csv = matrixCsv(pal, cells);
+  assert.equal(csv.length, 1 + 3 * 2);
+  assert.deepEqual(csv[1], ["#000000", "#ffffff", "21.00", "AAA"]);
+});
+
+test("region analysis finds the worst pixel", () => {
+  const data = new Uint8ClampedArray([255, 255, 255, 255, 40, 40, 40, 255]);
+  const full = analyseRegion(data, 2, 1, { x: 0, y: 0, w: 1, h: 1 }, K);
+  assert.equal(full.pixels, 2);
+  assert.equal(full.worst?.rgb.r, 40);
+  assert.equal(full.failAA, 0.5);
+  const right = analyseRegion(data, 2, 1, { x: 0.5, y: 0, w: 0.5, h: 1 }, K);
+  assert.equal(right.pixels, 1);
+  const t = analyseRegion(new Uint8ClampedArray([0, 0, 0, 0]), 1, 1, { x: 0, y: 0, w: 1, h: 1 }, K);
+  assert.equal(t.worst?.ratio, 21);
+});
+
+test("focus check", () => {
+  const base = { focus: K, adjacent: W, unfocused: W, width: 100, height: 40 };
+  const ok = focusCheck({ ...base, thickness: 2 });
+  assert.equal(ok.minArea, 560);
+  assert.ok(ok.area >= 560 && ok.allOk);
+  assert.equal(focusCheck({ ...base, thickness: 1 }).areaOk, false);
+  const low = focusCheck({ ...base, focus: { r: 200, g: 200, b: 200 }, thickness: 5 });
+  assert.equal(low.vsAdjacentOk, false);
+});
