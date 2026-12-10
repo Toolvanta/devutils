@@ -9,6 +9,12 @@ export type ToolLink = {
   description: string;
   /** SEO keywords for metadata. */
   keywords?: string[];
+  /** Page <title> (60 characters or fewer). Defaults to "name - site name". */
+  title?: string;
+  /** Keyboard shortcut letter: "g" then this letter opens the tool. */
+  shortcut?: string;
+  /** schema.org applicationCategory. */
+  category?: "DeveloperApplication" | "UtilitiesApplication";
   /** Optional custom H1 heading (defaults to `name`). */
   h1?: string;
   /** Optional custom intro paragraph (defaults to `description`). */
@@ -45,6 +51,8 @@ export type LocalStorageDoc = {
 
 export type SiteConfig = {
   name: string;
+  /** Short brand name used in the header wordmark. */
+  shortName?: string;
   tagline: string;
   description: string;
   /** Live URL with no trailing slash, e.g. https://image.example.com */
@@ -174,7 +182,7 @@ export function pageMetadata(
   const tool = site.tools.find((t) => t.slug === slug);
   const sep = site.extendedPages ? " - " : " – ";
   const defaultTitle = tool && slug ? `${tool.name}${sep}${site.name}` : `${site.name}${sep}${site.tagline}`;
-  const title = opts?.title ?? defaultTitle;
+  const title = opts?.title ?? tool?.title ?? defaultTitle;
   const description = opts?.description ?? tool?.description ?? site.description;
   const locale = opts?.locale;
   const url = pageUrl(site, slug, locale);

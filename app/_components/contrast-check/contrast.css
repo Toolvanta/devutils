@@ -17,7 +17,7 @@
 .cc-input, .cc-textarea, .cc-select {
   min-height: 50px; padding: 10px 14px; width: 100%;
   border: 2px solid var(--tk-border); border-radius: var(--tk-radius-sm);
-  background: var(--tk-surface); color: var(--tk-text); font: inherit; font-weight: 600;
+  background: var(--tk-surface); color: var(--tk-ink); font: inherit; font-weight: 600;
 }
 .cc-colour-row .cc-input { flex: 1 1 140px; width: auto; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .cc-textarea { min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; resize: vertical; }
@@ -86,12 +86,12 @@
 .cc-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 2px solid var(--tk-border); border-radius: 999px; background: var(--tk-surface); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
 
 .cc-check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
-.cc-check input { width: 22px; height: 22px; accent-color: var(--tk-text); }
+.cc-check input { width: 22px; height: 22px; accent-color: var(--tk-ink); }
 .cc-seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .cc-seg label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 2px solid var(--tk-border); border-radius: 999px; cursor: pointer; font-weight: 700; background: var(--tk-surface); }
-.cc-seg label:has(input:checked) { border-color: var(--tk-text); }
+.cc-seg label:has(input:checked) { border-color: var(--tk-ink); }
 .cc-seg label:has(input:focus-visible) { outline: 3px solid var(--tk-focus); outline-offset: 2px; }
-.cc-seg input { accent-color: var(--tk-text); width: 18px; height: 18px; }
+.cc-seg input { accent-color: var(--tk-ink); width: 18px; height: 18px; }
 
 .cc-ui-mock { display: grid; gap: 12px; padding: 16px; border-radius: var(--tk-radius-sm); border: 1px solid rgb(128 128 128 / 0.4); }
 .cc-ui-card { padding: 12px; border-radius: 10px; }
@@ -105,3 +105,4 @@
 
 .cc-tok-row { display: grid; gap: 8px; grid-template-columns: 1fr; padding: 12px; border: 1px solid var(--tk-border); border-radius: var(--tk-radius-sm); background: var(--tk-surface-2); }
 @media (min-width: 720px) { .cc-tok-row { grid-template-columns: 1.2fr 1.6fr 1.6fr auto; align-items: end; } }
+.cc-cvd-sample { display: inline-block; padding: 4px 10px; border: 1px solid var(--tk-border); border-radius: 4px; font-weight: 700; }

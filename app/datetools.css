@@ -26,28 +26,28 @@
   border: 1px solid var(--tk-border);
   border-radius: 999px;
   background: var(--tk-surface-2);
-  color: var(--tk-text);
+  color: var(--tk-ink);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 .dt-chip-btn:hover {
-  border-color: var(--tk-brand);
-  background: var(--tk-brand-soft);
+  border-color: var(--tk-highlight);
+  background: var(--tk-highlight-soft);
 }
 .dt-chip-btn.is-active {
-  border-color: var(--tk-ink);
-  background: var(--tk-brand);
-  color: var(--tk-ink);
+  border-color: var(--tk-graphite);
+  background: var(--tk-highlight);
+  color: var(--tk-graphite);
 }
 
 .dt-notice {
   padding: 12px 16px;
-  border: 1px solid var(--tk-brand);
-  border-left: 4px solid var(--tk-brand);
+  border: 1px solid var(--tk-highlight);
+  border-left: 4px solid var(--tk-highlight);
   border-radius: var(--tk-radius-sm);
-  background: var(--tk-brand-soft);
+  background: var(--tk-highlight-soft);
   font-size: 14px;
 }
 
@@ -72,8 +72,8 @@
   font-weight: 700;
 }
 .dt-badge.is-dst {
-  border-color: var(--tk-brand);
-  background: var(--tk-brand-soft);
+  border-color: var(--tk-highlight);
+  background: var(--tk-highlight-soft);
 }
 .dt-badge.is-ok {
   border-color: var(--tk-success);
@@ -115,7 +115,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--tk-text);
+  color: var(--tk-ink);
   font: inherit;
   font-size: 14px;
   text-align: left;
@@ -123,7 +123,7 @@
 }
 .dt-suggestion:hover,
 .dt-suggestion:focus-visible {
-  background: var(--tk-brand-soft);
+  background: var(--tk-highlight-soft);
 }
 .dt-suggestion small {
   color: var(--tk-muted);
@@ -136,7 +136,7 @@
   font-weight: 700;
 }
 .dt-cell-edge {
-  background: var(--tk-brand-soft);
+  background: var(--tk-highlight-soft);
 }
 .dt-cell-night {
   color: var(--tk-muted);
@@ -146,7 +146,7 @@
   color: var(--tk-muted);
 }
 .dt-row-selected {
-  outline: 2px solid var(--tk-brand);
+  outline: 2px solid var(--tk-highlight);
   outline-offset: -2px;
 }
 
@@ -178,8 +178,8 @@
   font-size: 13px;
 }
 .dt-cal-day.is-today {
-  border-color: var(--tk-brand);
-  background: var(--tk-brand-soft);
+  border-color: var(--tk-highlight);
+  background: var(--tk-highlight-soft);
   font-weight: 700;
 }
 .dt-cal-day.is-weekend {
@@ -226,7 +226,7 @@
 .dt-check-pill input {
   width: 18px;
   height: 18px;
-  accent-color: var(--tk-brand);
+  accent-color: var(--tk-highlight);
 }
 
 .dt-card-grid {
@@ -247,7 +247,7 @@
   padding: 10px 14px;
   border: 0;
   background: transparent;
-  color: var(--tk-text);
+  color: var(--tk-ink);
   font: inherit;
   resize: vertical;
   outline: none;

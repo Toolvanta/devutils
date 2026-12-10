@@ -2,23 +2,48 @@ import "#shared/ui/styles.css";
 import "./tidy-text.css";
 import "./datetools.css";
 import "./_components/contrast-check/contrast.css";
-import type { CSSProperties, ReactNode } from "react";
-import { Inter, Poppins } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { PT_Sans, Unbounded } from "next/font/google";
 import { SiteLayout } from "#shared/ui";
+import { en } from "../messages/en";
 import { site } from "../site.config";
 
-// Downloaded at build time and served from this site (no request to Google at runtime).
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const display = Poppins({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-display", display: "swap" });
+// Self-hosted at build time by next/font: no request to Google at runtime. Only Unbounded is preloaded.
+const heading = Unbounded({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: ["500", "700"],
+  variable: "--font-display",
+  display: "swap",
+  preload: true,
+});
+const body = PT_Sans({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: ["400", "700"],
+  variable: "--font-body",
+  display: "swap",
+  preload: false,
+});
 
-// Set on <html> so the derived hover/soft colours in styles.css follow this project's colour.
-const theme = site.theme ? ({ "--tk-brand": site.theme.accent } as CSSProperties) : undefined;
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  applicationName: site.shortName,
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#64748B" },
+    { media: "(prefers-color-scheme: dark)", color: "#121418" },
+  ],
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`} style={theme}>
+    <html lang="en" dir="ltr" className={`${heading.variable} ${body.variable}`}>
       <body>
-        <SiteLayout site={site}>{children}</SiteLayout>
+        <SiteLayout site={site} t={en}>
+          {children}
+        </SiteLayout>
       </body>
     </html>
   );

@@ -1,10 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Tabs } from "#shared/ui";
 import { Checker } from "../_components/contrast-check/Checker.tsx";
-import { FocusCheck } from "../_components/contrast-check/FocusCheck.tsx";
-import { ImageCheck } from "../_components/contrast-check/ImageCheck.tsx";
-import { Matrix } from "../_components/contrast-check/Matrix.tsx";
+
+// The three secondary tabs load only when opened, so the Checker is the only tab in the first-load bundle.
+const loading = () => <p className="tk-muted" role="status">Loading this tab...</p>;
+const Matrix = dynamic(() => import("../_components/contrast-check/Matrix.tsx").then((m) => m.Matrix), { loading });
+const ImageCheck = dynamic(() => import("../_components/contrast-check/ImageCheck.tsx").then((m) => m.ImageCheck), { loading });
+const FocusCheck = dynamic(() => import("../_components/contrast-check/FocusCheck.tsx").then((m) => m.FocusCheck), { loading });
 
 export function Tool() {
   return (

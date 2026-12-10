@@ -1,14 +1,20 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { CopyButton, Select, useHistory, useLocalState } from "#shared/ui";
-import { parseColor, toHex } from "../../../lib/huedesk/contrast-check/color.ts";
-import { apcaFontTable, apcaLc, apcaLevel } from "../../../lib/huedesk/contrast-check/apca.ts";
-import { suggestFix, type Target } from "../../../lib/huedesk/contrast-check/fix.ts";
+import { CopyButton, useHistory, useLocalState } from "#shared/ui";
+import { parseColor } from "../../../lib/huedesk/contrast-check/color.ts";
 import { formatRatio, resolvePair, wcagResult } from "../../../lib/huedesk/contrast-check/wcag.ts";
+import type { Adjust } from "./CheckerExtras.tsx";
 import { ColorField, PassBadge, Swatch, cssColor } from "./kit.tsx";
 
-type State = { fg: string; bg: string; under: string; text: string; adjust: "fg" | "bg"; target: string };
+// Fix finder, colour-vision simulation and APCA load right after the page is interactive.
+const Extras = dynamic(() => import("./CheckerExtras.tsx"), {
+  ssr: false,
+  loading: () => <p className="cc-hint" role="status">Loading the fix finder and APCA table...</p>,
+});
+
+type State = { fg: string; bg: string; under: string; text: string; adjust: Adjust; target: string };
 const DEFAULTS: State = {
   fg: "#767676",
   bg: "#ffffff",
@@ -17,16 +23,6 @@ const DEFAULTS: State = {
   adjust: "fg",
   target: "aa-normal",
 };
-
-const TARGETS: { value: string; label: string; target: Target }[] = [
-  { value: "aa-normal", label: "WCAG AA, normal text (4.5:1)", target: { kind: "ratio", min: 4.5 } },
-  { value: "aaa-normal", label: "WCAG AAA, normal text (7:1)", target: { kind: "ratio", min: 7 } },
-  { value: "aa-large", label: "WCAG AA, large text (3:1)", target: { kind: "ratio", min: 3 } },
-  { value: "aaa-large", label: "WCAG AAA, large text (4.5:1)", target: { kind: "ratio", min: 4.5 } },
-  { value: "ui", label: "UI components and graphics (3:1)", target: { kind: "ratio", min: 3 } },
-  { value: "apca-60", label: "APCA Lc 60 (content text)", target: { kind: "apca", min: 60 } },
-  { value: "apca-75", label: "APCA Lc 75 (body text)", target: { kind: "apca", min: 75 } },
-];
 
 const SIZES = [
   { px: 12, bold: false },
@@ -59,12 +55,6 @@ export function Checker() {
   const translucentBg = !!bgParsed && bgParsed.a < 1;
   const res = useMemo(() => resolvePair(s.fg, s.bg, s.under), [s.fg, s.bg, s.under]);
   const wr = res ? wcagResult(res.ratio) : null;
-  const lc = res ? apcaLc(res.fg, res.bg) : 0;
-  const level = apcaLevel(lc);
-
-  const target = TARGETS.find((t) => t.value === s.target) ?? TARGETS[0];
-  const fix = useMemo(() => (res ? suggestFix(res.fg, res.bg, s.adjust, target.target) : null), [res, s.adjust, target]);
-  const fixRatio = fix && res ? (s.adjust === "fg" ? resolvePair(fix.hex, toHex(res.bg)) : resolvePair(toHex(res.fg), fix.hex))?.ratio : undefined;
 
   const shareUrl = () => `${window.location.origin}${window.location.pathname}?fg=${encodeURIComponent(s.fg)}&bg=${encodeURIComponent(s.bg)}`;
 
@@ -73,11 +63,18 @@ export function Checker() {
     setNotice("Foreground and background swapped.");
   };
 
-  const applyFix = () => {
-    if (!fix) return;
-    patch(s.adjust === "fg" ? { fg: fix.hex } : { bg: fix.hex });
-    setNotice(`Applied ${fix.hex} as the ${s.adjust === "fg" ? "foreground" : "background"}.`);
-  };
+  // Alt+S swaps the two colours.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === "KeyS") {
+        e.preventDefault();
+        setS((prev) => ({ ...prev, fg: prev.bg, bg: prev.fg }));
+        setNotice("Foreground and background swapped.");
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [setS]);
 
   const previewStyle = {
     background: cssColor(s.bg),
@@ -91,7 +88,7 @@ export function Checker() {
         <ColorField label="Background" value={s.bg} onChange={(v) => patch({ bg: v })} />
       </div>
       <div className="cc-row-actions">
-        <button type="button" className="tk-btn tk-btn-ghost tk-btn-sm cc-btn-min" onClick={swap}>
+        <button type="button" className="tk-btn tk-btn-ghost tk-btn-sm cc-btn-min" onClick={swap} title="Alt+S">
           Swap colours
         </button>
         <CopyButton text={typeof window === "undefined" ? "" : shareUrl()} label="Copy share link" />
@@ -177,79 +174,18 @@ export function Checker() {
             </table>
           </div>
 
-          <section className="cc-panel" aria-labelledby="apca-h">
-            <h3 id="apca-h">APCA lightness contrast (informational)</h3>
-            <p>
-              <strong>Lc {lc.toFixed(1)}</strong> {lc < 0 ? "(light text on a dark background)" : "(dark text on a light background)"}.{" "}
-              {level ? level.label + "." : "Below Lc 15: not usable for text or meaningful graphics."}
-            </p>
-            <p className="cc-hint">
-              APCA is part of the WCAG 3 drafts and is not a legal or WCAG 2.2 requirement. WCAG 2.2 AA/AAA above is what audits use today.
-            </p>
-            <div className="cc-table-wrap">
-              <table className="cc-table">
-                <caption className="tk-sr-only">Whether this Lc value meets the rough guidance by font size and weight</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Font size</th>
-                    <th scope="col">Regular (400)</th>
-                    <th scope="col">Bold (700)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {apcaFontTable(lc).map((r) => (
-                    <tr key={r.size}>
-                      <th scope="row">{r.size} px</th>
-                      <td><PassBadge ok={r.w400} passText={`OK (Lc ${r.need400}+)`} failText={`Needs Lc ${r.need400}`} /></td>
-                      <td><PassBadge ok={r.w700} passText={`OK (Lc ${r.need700}+)`} failText={`Needs Lc ${r.need700}`} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className="cc-panel" aria-labelledby="fix-h">
-            <h3 id="fix-h">Suggest a fix</h3>
-            <p className="cc-hint">Moves OKLCH lightness only, keeping hue and chroma, to the nearest colour that passes.</p>
-            <div className="cc-grid-2">
-              <div className="cc-colour-field">
-                <span className="tk-field-label" id="adjust-lbl">Adjust</span>
-                <div className="cc-seg" role="radiogroup" aria-labelledby="adjust-lbl">
-                  {(["fg", "bg"] as const).map((v) => (
-                    <label key={v}>
-                      <input type="radio" name="adjust" value={v} checked={s.adjust === v} onChange={() => patch({ adjust: v })} />
-                      {v === "fg" ? "Foreground" : "Background"}
-                    </label>
-                  ))}
-                </div>
-              </div>
-              <Select label="Target" value={s.target} options={TARGETS.map((t) => ({ value: t.value, label: t.label }))} onChange={(v) => patch({ target: v })} />
-            </div>
-            <div role="status" aria-live="polite">
-              {fix === null ? (
-                <p className="cc-err">No lightness of this {s.adjust === "fg" ? "foreground" : "background"} reaches the target against the other colour. Adjust the other colour instead.</p>
-              ) : fix.deltaL === 0 ? (
-                <p>
-                  <PassBadge ok passText="Already meets this target" /> No change needed.
-                </p>
-              ) : (
-                <div className="cc-fixrow">
-                  <span className="cc-pair"><Swatch color={s.adjust === "fg" ? toHex(res.fg) : toHex(res.bg)} label="Current colour" /> {s.adjust === "fg" ? toHex(res.fg) : toHex(res.bg)}</span>
-                  <span aria-hidden="true">{"→"}</span>
-                  <span className="cc-pair"><Swatch color={fix.hex} label="Suggested colour" /> {fix.hex}</span>
-                  <span>
-                    {fixRatio ? <strong>{formatRatio(fixRatio)}</strong> : null} · lightness {fix.deltaL > 0 ? "+" : ""}
-                    {(fix.deltaL * 100).toFixed(1)} · {"Δ"}E2000 {fix.deltaE.toFixed(1)}
-                  </span>
-                  <button type="button" className="tk-btn tk-btn-sm cc-btn-min" onClick={applyFix}>
-                    Use {fix.hex}
-                  </button>
-                  <CopyButton text={fix.hex} label="Copy hex" />
-                </div>
-              )}
-            </div>
-          </section>
+          <Extras
+            fg={res.fg}
+            bg={res.bg}
+            adjust={s.adjust}
+            target={s.target}
+            onAdjust={(adjust) => patch({ adjust })}
+            onTarget={(target) => patch({ target })}
+            onApply={(p, message) => {
+              patch(p);
+              setNotice(message);
+            }}
+          />
 
           <section className="cc-panel" aria-labelledby="prev-h">
             <h3 id="prev-h">Live preview</h3>

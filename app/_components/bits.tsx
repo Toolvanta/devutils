@@ -10,7 +10,7 @@ const areaStyle: CSSProperties = {
   border: "2px solid var(--tk-border)",
   borderRadius: "var(--tk-radius-sm)",
   background: "var(--tk-surface)",
-  color: "var(--tk-text)",
+  color: "var(--tk-ink)",
   font: "14px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace",
   resize: "vertical",
   boxSizing: "border-box",

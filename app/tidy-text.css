@@ -44,14 +44,14 @@
   border: 2px solid var(--tk-border);
   border-radius: var(--tk-radius-sm);
   background: var(--tk-bg);
-  color: var(--tk-text);
+  color: var(--tk-ink);
   font: inherit;
   line-height: 1.55;
   resize: vertical;
 }
 
 .tt-text:focus-visible {
-  border-color: var(--tk-text);
+  border-color: var(--tk-ink);
   outline: 2px solid var(--tk-focus);
   outline-offset: 2px;
 }
@@ -81,16 +81,16 @@
 }
 
 .tt-diff {
-  color: var(--tk-text);
+  color: var(--tk-ink);
   font-weight: 700;
 }
 
 .tt-note {
   margin: 0;
   padding: 10px 14px;
-  border-left: 4px solid var(--tk-brand);
+  border-left: 4px solid var(--tk-highlight);
   border-radius: var(--tk-radius-sm);
-  background: var(--tk-brand-soft);
+  background: var(--tk-highlight-soft);
   font-size: 14px;
 }
 
@@ -126,9 +126,9 @@
 }
 
 .tt-case[aria-pressed="true"] {
-  border-color: var(--tk-ink);
-  background: var(--tk-brand);
-  color: var(--tk-ink);
+  border-color: var(--tk-graphite);
+  background: var(--tk-highlight);
+  color: var(--tk-graphite);
 }
 
 .tt-case kbd {
@@ -153,7 +153,7 @@
   width: 20px;
   height: 20px;
   margin-top: 1px;
-  accent-color: var(--tk-text);
+  accent-color: var(--tk-ink);
 }
 
 .tt-check small {
@@ -181,8 +181,8 @@
 
 .tt-hit {
   border-radius: 3px;
-  background: var(--tk-brand);
-  color: var(--tk-ink);
+  background: var(--tk-highlight);
+  color: var(--tk-graphite);
 }
 
 .tt-badge {
@@ -190,8 +190,8 @@
   margin: 0 1px;
   padding: 0 4px;
   border-radius: 4px;
-  background: var(--tk-ink);
-  color: var(--tk-brand);
+  background: var(--tk-graphite);
+  color: var(--tk-highlight);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75em;
   font-weight: 700;
@@ -272,7 +272,7 @@
 .tt-cell-check {
   width: 22px;
   height: 22px;
-  accent-color: var(--tk-text);
+  accent-color: var(--tk-ink);
   cursor: pointer;
 }
 

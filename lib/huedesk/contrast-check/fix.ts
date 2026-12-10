@@ -68,3 +68,38 @@ export function suggestFix(fg: RGB, bg: RGB, adjust: "fg" | "bg", target: Target
     ? minimalLightnessFix(fg, (c) => passesTarget(c, bg, target))
     : minimalLightnessFix(bg, (c) => passesTarget(fg, c, target));
 }
+
+export type BothFix = { fg: FixResult; bg: FixResult; totalDeltaE: number };
+
+/**
+ * "Fix both": moves foreground and background lightness together for the smallest total CIEDE2000 change.
+ * Scans candidate foreground lightness values (OKLCH L in 2.5% steps, both directions, plus the unchanged colour);
+ * for each one, finds the minimal background fix, and keeps the pair with the lowest sum of the two Delta E values.
+ * The single-colour fixes are included as candidates, so the result is never worse than adjusting one side.
+ */
+export function suggestFixBoth(fg: RGB, bg: RGB, target: Target): BothFix | null {
+  const lch = rgbToOklch(fg);
+  const tryFg = (fgNew: RGB): BothFix | null => {
+    const bgFix = minimalLightnessFix(bg, (c) => passesTarget(fgNew, c, target));
+    if (!bgFix) return null;
+    const fgRounded = roundRgb(fgNew);
+    const fgFix: FixResult = { rgb: fgRounded, hex: toHex(fgRounded), deltaL: rgbToOklch(fgRounded).l - lch.l, deltaE: deltaE2000Rgb(fg, fgRounded) };
+    return { fg: fgFix, bg: bgFix, totalDeltaE: fgFix.deltaE + bgFix.deltaE };
+  };
+  let best: BothFix | null = tryFg(fg);
+  const only = suggestFix(fg, bg, "fg", target);
+  if (only) {
+    const bgKeep = roundRgb(bg);
+    const cand: BothFix = { fg: only, bg: { rgb: bgKeep, hex: toHex(bgKeep), deltaL: 0, deltaE: 0 }, totalDeltaE: only.deltaE };
+    if (!best || cand.totalDeltaE < best.totalDeltaE) best = cand;
+  }
+  for (let i = 1; i <= 40; i++) {
+    for (const dir of [1, -1]) {
+      const l = lch.l + dir * i * 0.025;
+      if (l < 0 || l > 1) continue;
+      const cand = tryFg(oklchToRgb({ l, c: lch.c, h: lch.h }));
+      if (cand && (!best || cand.totalDeltaE < best.totalDeltaE - 1e-9)) best = cand;
+    }
+  }
+  return best;
+}

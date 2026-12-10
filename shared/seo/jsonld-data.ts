@@ -13,16 +13,18 @@ export function ownerPersonJsonLd() {
   };
 }
 
-export function toolJsonLdData(site: SiteConfig, slug = "", locale?: string) {
+export function toolJsonLdData(site: SiteConfig, slug = "", locale?: string, opts?: { name?: string; description?: string }) {
   const tool = site.tools.find((t) => t.slug === slug);
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: tool?.name ?? site.name,
-    description: tool?.description ?? site.description,
+    name: opts?.name ?? tool?.name ?? site.name,
+    description: opts?.description ?? tool?.description ?? site.description,
     url: pageUrl(site, slug, locale),
-    applicationCategory: "UtilitiesApplication",
+    applicationCategory: tool?.category ?? "UtilitiesApplication",
     operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
     ...(locale ? { inLanguage: locale } : {}),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
@@ -95,6 +97,11 @@ export function siteJsonLdData(site: SiteConfig, locale?: string) {
       url: rootUrl,
       description: site.tagline,
       ...(locale ? { inLanguage: locale } : {}),
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${rootUrl}?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
     },
   ];
   if (site.extendedPages) {

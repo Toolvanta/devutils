@@ -496,7 +496,7 @@ export function Tool() {
                             border: "1px solid var(--tk-border)",
                             borderRadius: "6px",
                             background: "var(--tk-surface)",
-                            color: "var(--tk-text)",
+                            color: "var(--tk-ink)",
                             fontWeight: 700,
                           }}
                         />

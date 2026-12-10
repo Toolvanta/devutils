@@ -44,3 +44,24 @@ test("focus check", () => {
   const low = focusCheck({ ...base, focus: { r: 200, g: 200, b: 200 }, thickness: 5 });
   assert.equal(low.vsAdjacentOk, false);
 });
+
+import { suggestFix as _sf, suggestFixBoth } from "./fix.ts";
+import { contrastRatio as _cr, meets as _meets } from "./wcag.ts";
+
+test("fix both: result passes and is never worse than fixing one side", () => {
+  const fg = { r: 0x76, g: 0x76, b: 0x76 }; // #767676 on #888888 fails AA
+  const bg = { r: 0x88, g: 0x88, b: 0x88 };
+  const target = { kind: "ratio" as const, min: 4.5 };
+  const both = suggestFixBoth(fg, bg, target);
+  assert.ok(both);
+  assert.ok(_meets(_cr(both.fg.rgb, both.bg.rgb), 4.5));
+  const fgOnly = _sf(fg, bg, "fg", target);
+  const bgOnly = _sf(fg, bg, "bg", target);
+  for (const single of [fgOnly, bgOnly]) if (single) assert.ok(both.totalDeltaE <= single.deltaE + 1e-6);
+});
+
+test("fix both: an already passing pair needs no change", () => {
+  const both = suggestFixBoth({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 }, { kind: "ratio", min: 7 });
+  assert.ok(both);
+  assert.equal(both.totalDeltaE, 0);
+});

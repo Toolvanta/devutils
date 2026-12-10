@@ -19,16 +19,23 @@
     "#shared/core": "./shared/core/index.ts",
     "#shared/seo": "./shared/seo/index.ts",
     "#shared/ui": "./shared/ui/index.ts",
-    "#shared/ui/styles.css": "./shared/ui/styles.css"
+    "#shared/ui/styles.css": "./shared/ui/styles.css",
+    "#shared/ui/HomeDirectory": "./shared/ui/HomeDirectory.tsx"
   },
   "engines": {
     "node": ">=22.18"
   },
   "dependencies": {
+    "@zxcvbn-ts/core": "^4.3.0",
+    "@zxcvbn-ts/language-common": "^4.2.0",
+    "@zxcvbn-ts/language-en": "^4.1.2",
+    "bcryptjs": "^3.0.3",
     "fflate": "^0.8.2",
+    "libphonenumber-js": "^1.13.18",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sql-formatter": "^15.10.0"
   },
   "devDependencies": {
     "@types/node": "^24",
